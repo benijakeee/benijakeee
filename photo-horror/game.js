@@ -111,7 +111,6 @@
     el.shootBtn.disabled=!s.running || ready<1;
 
     if (s.distance<.18) setDirective('近い。すぐに見つけろ',true);
-    else if (!s.seen) setDirective('写真で探せ');
   }
 
   function startGame() {
