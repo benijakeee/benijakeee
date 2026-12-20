@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="暗闇の中を動く怪異を、写真で追い続ける45秒のブラウザホラー。" />
+  <meta property="og:title" content="写真には写っている" />
+  <meta property="og:description" content="見えない。写真には写る。45秒、生き残れ。" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <title>写真には写っている</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="topbar">
+      <div class="proximity">
+        <div class="prox-row"><span>怪異との距離</span><strong id="distanceLabel">100%</strong></div>
+        <div class="meter"><i id="distanceBar"></i></div>
+      </div>
+      <div><div class="micro">朝まで</div><div class="timer"><span id="timeVal">45.0</span><span style="font-size:11px;margin-left:4px;color:#777">秒</span></div></div>
+    </div>
+    <div id="directive" class="directive">写真で探せ</div>
+
+    <section id="stage" class="stage" aria-label="ゲーム画面">
+      <div class="live-label">LIVE CAMERA</div>
+      <div class="shots-label">PHOTO <span id="shotCount">0</span></div>
+      <div id="swipeHint" class="swipe-hint"><div class="swipe-arrows">←　→</div><span>左右にスワイプ</span></div>
+      <div id="reticle" class="reticle"></div>
+      <div id="vignette" class="vignette"></div>
+      <div id="dangerPulse" class="pulse"></div>
+      <div id="cue" class="cue"><div id="cueArrow" class="cue-arrow"></div><div id="cueText" class="cue-text"></div></div>
+      <div id="hitText" class="hit-text"><strong>FLASH HIT</strong><span>怪異が下がった</span></div>
+      <div id="photo" class="photo"><canvas id="photoCanvas"></canvas><div class="photo-cap">CAPTURED</div><div id="photoNote" class="photo-note"></div></div>
+      <div id="flash" class="flash"></div>
+
+      <div id="startOverlay" class="overlay">
+        <div class="overlay-inner">
+          <div class="micro">SURVIVE 45 SEC</div>
+          <h1>写真には写っている</h1>
+          <p class="subtitle">見えない。写真には写る。<br>近づかれる前に、フラッシュを当て続けろ。</p>
+          <div class="rules">
+            <div class="rule"><span class="num">1</span><span><b>左右にスワイプ</b>してカメラを振る</span></div>
+            <div class="rule"><span class="num">2</span><span><b>撮影</b>すると、その瞬間だけ怪異が写る</span></div>
+            <div class="rule"><span class="num">3</span><span>怪異を<b>中央に捉えて撮影</b>すると押し返せる</span></div>
+          </div>
+          <button id="startBtn" class="primary" type="button">始める</button>
+          <div class="sound-row">音あり推奨</div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="overlay" hidden>
+        <div class="overlay-inner">
+          <div id="endKicker" class="micro">LAST PHOTO</div>
+          <div id="endTitle" class="result-big">GAME OVER</div>
+          <p id="endCopy" class="final-line"></p>
+          <div class="result-stats">
+            <div class="stat"><small>SURVIVED</small><strong id="resultTime">0.0秒</strong></div>
+            <div class="stat"><small>PHOTOS</small><strong id="resultShots">0枚</strong></div>
+          </div>
+          <button id="retryBtn" class="primary" type="button">もう一度</button>
+          <button id="shareBtn" class="secondary" type="button">結果をシェア</button>
+        </div>
+      </div>
+    </section>
+
+    <button id="shootBtn" class="shoot" type="button" disabled>撮る</button>
+    <div class="cooldown"><i id="cooldownBar"></i></div>
+    <div class="sound-row"><button id="soundBtn" type="button">SOUND ON</button></div>
+    <div class="footer">SHASHIN NIWA UTTEIRU / WEB HORROR</div>
+  </main>
+<script src="game.js" defer></script>
+</body>
+</html>
